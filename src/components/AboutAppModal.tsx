@@ -77,8 +77,12 @@ export const AboutAppModal: React.FC<AboutAppModalProps> = ({
                 </p>
                 <div className="flex items-center gap-3 text-[11px] text-zinc-400 mt-1.5">
                   <span className="text-amber-300 font-mono">{activeApk.filename}</span>
-                  <span>•</span>
-                  <span>{activeApk.fileSize}</span>
+                  {activeApk.isCustomUpload && (
+                    <>
+                      <span>•</span>
+                      <span>{activeApk.fileSize}</span>
+                    </>
+                  )}
                 </div>
               </div>
             </div>

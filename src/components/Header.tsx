@@ -74,7 +74,7 @@ export const Header: React.FC<HeaderProps> = ({
               NAXALBLOUSE
             </span>
             <span className="text-[10px] tracking-widest text-amber-400/90 font-mono uppercase">
-              NAXAL BLOUSE BETA
+              Official Android App
             </span>
           </div>
         </a>

@@ -78,7 +78,7 @@ export const ChoiceModal: React.FC<ChoiceModalProps> = ({
             <p className="text-xs sm:text-sm text-zinc-300/90 mb-6 font-light">
               Package: <span className="font-mono text-amber-300 font-semibold">{activeApk.filename}</span>
               <span className="block text-[11px] text-zinc-400 mt-0.5">
-                Official NAXALBLOUSE MediaFire Package ({activeApk.fileSize})
+                Official NAXALBLOUSE MediaFire Package • {activeApk.version}
               </span>
             </p>
 

@@ -22,7 +22,7 @@ export const NAXALBLOUSE_FAQS: FaqItem[] = [
   {
     question: 'How can I download the NAXALBLOUSE Android app?',
     answer:
-      'You can download the official NAXALBLOUSE Android APK (NAXAL_BLOUSE_1.00_BETA_.apk, 18.4 MB) directly from the "Download NAXALBLOUSE APK" section on this official website, which links to our verified MediaFire cloud mirror.',
+      'You can download the official NAXALBLOUSE Android APK (NAXALBLOUSE-LATEST-7.apk, version BUILD-DEBUG-RR4) directly from the "Download Naxal Blouse APK" section on this official website, which links to our verified MediaFire download page.',
   },
   {
     question: 'Is NAXALBLOUSE available for Android?',
@@ -32,7 +32,7 @@ export const NAXALBLOUSE_FAQS: FaqItem[] = [
   {
     question: 'How do I install the NAXALBLOUSE APK?',
     answer:
-      'Tap "Download App" on this website, then tap the blue DOWNLOAD button on the MediaFire page. If Chrome asks for confirmation ("Download anyway"), allow it. Once downloaded, open Chrome menu (⋮) → Downloads, tap NAXAL_BLOUSE_1.00_BETA_.apk, permit Chrome to install apps if prompted, and tap Install.',
+      'Scroll to the Download Naxal Blouse APK section, tap Download App, and wait for NAXALBLOUSE-LATEST-7.apk to finish downloading from MediaFire. Then open the downloaded APK file, follow Android installation instructions (grant Chrome permission if asked), and open Naxal Blouse.',
   },
   {
     question: 'What clothing categories are available?',
@@ -57,7 +57,7 @@ export const NAXALBLOUSE_FAQS: FaqItem[] = [
   {
     question: 'Is the NAXALBLOUSE APK available on Google Play?',
     answer:
-      'No. Currently, NAXALBLOUSE is not published on the Google Play Store. The official NAXALBLOUSE Android app (NAXAL_BLOUSE_1.00_BETA_.apk) is distributed exclusively through this official website and its linked MediaFire download page.',
+      'No. Currently, NAXALBLOUSE is not published on the Google Play Store. The official NAXALBLOUSE Android app (NAXALBLOUSE-LATEST-7.apk) is distributed exclusively through this official website and its linked MediaFire download page.',
   },
 ];
 
@@ -80,7 +80,7 @@ export const ROUTE_SEO: Record<RoutePath, RouteSeoConfig> = {
     path: '/',
     title: 'NAXALBLOUSE Official APK Download | Clothing & Blouse App',
     description:
-      'Download the official NAXALBLOUSE Android APK (NAXAL_BLOUSE_1.00_BETA_.apk). Browse blouse designs, sarees, kurtis, kurtas, shirts & jeans with WhatsApp ordering in Naxalbari, West Bengal 734429.',
+      'Download the official NAXALBLOUSE Android APK (NAXALBLOUSE-LATEST-7.apk, BUILD-DEBUG-RR4). Browse blouse designs, sarees, kurtis, kurtas, shirts & jeans with WhatsApp ordering in Naxalbari, West Bengal 734429.',
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     breadcrumbs: [{ label: 'Home', path: '/' }],
     heading: 'NAXALBLOUSE',
@@ -89,13 +89,13 @@ export const ROUTE_SEO: Record<RoutePath, RouteSeoConfig> = {
     path: '/download',
     title: 'Download NAXALBLOUSE APK for Android | Official Release',
     description:
-      'Get the official NAXALBLOUSE APK (NAXAL_BLOUSE_1.00_BETA_.apk, 18.4 MB) for Android 8.0 to 15. Safe MediaFire download link, version info, and Android Chrome install steps.',
+      'Get the official NAXALBLOUSE APK (NAXALBLOUSE-LATEST-7.apk, BUILD-DEBUG-RR4) for Android 8.0 to 15. Watch the video tutorial and follow the step-by-step Android install guide.',
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     breadcrumbs: [
       { label: 'Home', path: '/' },
-      { label: 'Download NAXALBLOUSE APK', path: '/download' },
+      { label: 'Download Naxal Blouse APK', path: '/download' },
     ],
-    heading: 'Download NAXALBLOUSE APK',
+    heading: 'Download Naxal Blouse APK',
   },
   '/about': {
     path: '/about',
@@ -125,13 +125,13 @@ export const ROUTE_SEO: Record<RoutePath, RouteSeoConfig> = {
     path: '/install-guide',
     title: 'How to Download & Install NAXALBLOUSE APK on Android',
     description:
-      'Step-by-step guide in Hindi, English, and Bengali to safely download NAXAL_BLOUSE_1.00_BETA_.apk from MediaFire and install the NAXALBLOUSE app in Chrome on Android.',
+      'Watch the official video tutorial and follow the step-by-step guide to safely download NAXALBLOUSE-LATEST-7.apk and install the NAXALBLOUSE app in Chrome on Android.',
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     breadcrumbs: [
       { label: 'Home', path: '/' },
-      { label: 'APK Installation Guide', path: '/install-guide' },
+      { label: 'Step-by-Step Download Guide', path: '/install-guide' },
     ],
-    heading: 'How to Download & Install NAXALBLOUSE APK',
+    heading: 'Step-by-Step Download Guide',
   },
   '/faq': {
     path: '/faq',
@@ -161,7 +161,7 @@ export const ROUTE_SEO: Record<RoutePath, RouteSeoConfig> = {
     path: '/404',
     title: 'Page Not Found (404) | NAXALBLOUSE Official Website',
     description:
-      'The requested page could not be found on the official NAXALBLOUSE APK download website. Return home to learn about the app or download NAXAL_BLOUSE_1.00_BETA_.apk.',
+      'The requested page could not be found on the official NAXALBLOUSE APK download website. Return home to learn about the app or download NAXALBLOUSE-LATEST-7.apk.',
     robots: 'noindex, follow',
     breadcrumbs: [
       { label: 'Home', path: '/' },
@@ -200,7 +200,6 @@ export function getCanonicalBaseUrl(): string {
   if (isLocal) {
     return `${protocol}//${hostname}${port ? `:${port}` : ''}`;
   }
-  // Enforce HTTPS canonicalization for all non-local environments
   return `https://${hostname}${port ? `:${port}` : ''}`;
 }
 
@@ -232,7 +231,7 @@ function buildStructuredData(route: RoutePath, baseUrl: string, canonicalUrl: st
     '@type': 'Organization',
     '@id': `${baseUrl}/#organization`,
     name: 'NAXALBLOUSE',
-    alternateName: ['NAXAL BLOUSE', 'NAXAL BLOUSE BETA'],
+    alternateName: ['Naxal Blouse', 'NAXAL BLOUSE'],
     url: `${baseUrl}/`,
     logo: {
       '@type': 'ImageObject',
@@ -288,11 +287,10 @@ function buildStructuredData(route: RoutePath, baseUrl: string, canonicalUrl: st
     '@type': 'SoftwareApplication',
     '@id': `${baseUrl}/#app`,
     name: 'NAXALBLOUSE',
-    alternateName: 'NAXAL BLOUSE BETA',
+    alternateName: 'Naxal Blouse',
     operatingSystem: 'Android 8.0 to Android 15',
     applicationCategory: 'ShoppingApplication',
-    softwareVersion: 'v1.00 Beta',
-    fileSize: '18.4 MB',
+    softwareVersion: 'BUILD-DEBUG-RR4',
     downloadUrl: OFFICIAL_MEDIAFIRE_URL,
     installUrl: `${baseUrl}/download`,
     image: logoUrl,
@@ -331,35 +329,53 @@ function buildStructuredData(route: RoutePath, baseUrl: string, canonicalUrl: st
 
   const howToSchema = {
     '@type': 'HowTo',
-    name: 'How to Download and Install NAXALBLOUSE APK on Android',
+    name: 'Step-by-Step Download Guide for NAXALBLOUSE APK',
     description:
-      'Follow these four steps to safely download NAXAL_BLOUSE_1.00_BETA_.apk from the official MediaFire mirror and install NAXALBLOUSE in Google Chrome on Android.',
+      'Follow these seven simple steps to download NAXALBLOUSE-LATEST-7.apk (BUILD-DEBUG-RR4) and install NAXALBLOUSE on Android.',
     totalTime: 'PT2M',
     step: [
       {
         '@type': 'HowToStep',
         position: 1,
-        name: 'Click Download App',
-        text: 'Click the Download App button on the official NAXALBLOUSE website to open the verified MediaFire download page.',
+        name: 'Open the official Naxal Blouse download website.',
+        text: 'Open the official NAXALBLOUSE website in Google Chrome on your Android phone.',
         url: `${baseUrl}/download`,
       },
       {
         '@type': 'HowToStep',
         position: 2,
-        name: 'Tap the Blue DOWNLOAD Button on MediaFire',
-        text: 'On the MediaFire page for NAXAL_BLOUSE_1.00_BETA_.apk (18.4 MB), tap the blue DOWNLOAD button to start downloading.',
+        name: 'Scroll down to the Download Naxal Blouse APK section.',
+        text: 'Scroll down to the Download Naxal Blouse APK section showing NAXALBLOUSE-LATEST-7.apk.',
       },
       {
         '@type': 'HowToStep',
         position: 3,
-        name: 'Confirm Download in Chrome',
-        text: 'If Android Chrome displays a standard APK notice ("File might be harmful"), tap "Download anyway" to save the official package.',
+        name: 'Tap the Download App button.',
+        text: 'Tap the Download App button to open MediaFire and tap the blue Download button.',
       },
       {
         '@type': 'HowToStep',
         position: 4,
-        name: 'Open Chrome Downloads and Install',
-        text: 'Open Chrome menu (⋮) → Downloads, tap NAXAL_BLOUSE_1.00_BETA_.apk, grant Chrome install permission if requested, and tap Install.',
+        name: 'Wait for the APK file to download.',
+        text: 'Wait until NAXALBLOUSE-LATEST-7.apk finishes downloading in Chrome.',
+      },
+      {
+        '@type': 'HowToStep',
+        position: 5,
+        name: 'Open the downloaded APK file.',
+        text: 'Open Chrome Downloads (⋮) and tap NAXALBLOUSE-LATEST-7.apk.',
+      },
+      {
+        '@type': 'HowToStep',
+        position: 6,
+        name: "Follow Android's installation instructions.",
+        text: 'Allow installation permission if prompted and tap Install.',
+      },
+      {
+        '@type': 'HowToStep',
+        position: 7,
+        name: 'Once installation is complete, open Naxal Blouse.',
+        text: 'Tap Open to launch NAXALBLOUSE on your Android phone.',
       },
     ],
   };
@@ -413,7 +429,6 @@ export function applyPageSeo(route: RoutePath) {
     upsertCanonical(canonicalUrl);
   }
 
-  // Open Graph
   upsertMeta('property', 'og:type', 'website');
   upsertMeta('property', 'og:site_name', 'NAXALBLOUSE');
   upsertMeta('property', 'og:title', config.title);
@@ -422,13 +437,11 @@ export function applyPageSeo(route: RoutePath) {
   upsertMeta('property', 'og:image', ogImageUrl);
   upsertMeta('property', 'og:image:alt', 'NAXALBLOUSE Official Android App Logo');
 
-  // Twitter Card
   upsertMeta('name', 'twitter:card', 'summary_large_image');
   upsertMeta('name', 'twitter:title', config.title);
   upsertMeta('name', 'twitter:description', config.description);
   upsertMeta('name', 'twitter:image', ogImageUrl);
 
-  // Structured Data JSON-LD
   let script = document.getElementById('naxalblouse-structured-data') as HTMLScriptElement | null;
   if (!script) {
     script = document.createElement('script');

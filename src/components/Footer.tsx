@@ -120,8 +120,8 @@ export const Footer: React.FC<FooterProps> = ({
                 <span className="text-zinc-200 font-medium">8.0 to Android 15</span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-zinc-500">File Size:</span>
-                <span className="text-zinc-200 font-mono">{activeApk.fileSize}</span>
+                <span className="text-zinc-500">App Version:</span>
+                <span className="text-zinc-200 font-mono">{activeApk.version}</span>
               </div>
               <div className="flex justify-between gap-2">
                 <span className="text-zinc-500">Distribution:</span>

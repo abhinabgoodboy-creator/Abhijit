@@ -18,9 +18,9 @@ export const UploadApkModal: React.FC<UploadApkModalProps> = ({
   onApkUpdated,
 }) => {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [appName, setAppName] = useState('NAXAL BLOUSE BETA');
+  const [appName, setAppName] = useState('NAXALBLOUSE');
   const [filename, setFilename] = useState('naxal_debug_v1.apk');
-  const [version, setVersion] = useState('Debug v1');
+  const [version, setVersion] = useState('BUILD-DEBUG-RR4');
   const [description, setDescription] = useState(
     'Bespoke blouse design engine with 3D saree preview, custom measurement records, and master tailor booking.'
   );
@@ -99,7 +99,7 @@ export const UploadApkModal: React.FC<UploadApkModalProps> = ({
       const defaultApkModule = await import('../utils/apkStorage');
       onApkUpdated(defaultApkModule.DEFAULT_APK);
       setSelectedFile(null);
-      setStatusMessage('Reset to official default naxal_blouse_v1.apk release.');
+      setStatusMessage('Reset to official NAXALBLOUSE-LATEST-7.apk release.');
       setTimeout(() => {
         setStatusMessage(null);
         onClose();
@@ -239,7 +239,7 @@ export const UploadApkModal: React.FC<UploadApkModalProps> = ({
                     type="text"
                     value={appName}
                     onChange={(e) => setAppName(e.target.value)}
-                    placeholder="NAXAL BLOUSE BETA"
+                    placeholder="NAXALBLOUSE"
                     className="w-full px-3 py-2 rounded-lg bg-black/60 border border-zinc-700 focus:border-amber-400 text-zinc-100 placeholder-zinc-500 text-xs sm:text-sm outline-none transition-all"
                   />
                 </div>

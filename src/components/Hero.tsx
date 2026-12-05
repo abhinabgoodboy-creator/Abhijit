@@ -40,7 +40,7 @@ export const Hero: React.FC<HeroProps> = ({ onScrollToDownload, onNavigate }) =>
           <div className="absolute -inset-2 bg-gradient-to-r from-amber-500/30 via-yellow-400/20 to-amber-600/30 rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition-opacity duration-500" />
           <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl sm:rounded-3xl p-1 apple-glass border border-amber-400/40 shadow-2xl overflow-hidden bg-black flex items-center justify-center">
             <BrandLogo
-              alt="NAXALBLOUSE Official Android App Logo — NAXAL BLOUSE BETA"
+              alt="NAXALBLOUSE Official Android App Logo"
               size="lg"
               priority
               className="w-full h-full object-cover rounded-xl sm:rounded-2xl transition-transform duration-700 group-hover:scale-105"
@@ -56,7 +56,7 @@ export const Hero: React.FC<HeroProps> = ({ onScrollToDownload, onNavigate }) =>
           className="space-y-3 mb-6"
         >
           <p className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] text-amber-300">
-            NAXAL BLOUSE BETA • Official Android App
+            NAXALBLOUSE • Official Android App
           </p>
           <h1 className="font-cinzel text-3xl sm:text-5xl lg:text-6xl font-black tracking-wider gold-gradient-text">
             NAXALBLOUSE

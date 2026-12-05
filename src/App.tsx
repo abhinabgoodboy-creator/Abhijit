@@ -6,7 +6,9 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { LearnAboutSection } from './components/LearnAboutSection';
 import { DownloadSection } from './components/DownloadSection';
+import { VideoTutorialSection } from './components/VideoTutorialSection';
 import { AboutSection } from './components/AboutSection';
 import { InstallationGuide } from './components/InstallationGuide';
 import { FeaturesSection } from './components/FeaturesSection';
@@ -14,6 +16,7 @@ import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
 import { NotFoundPage } from './components/NotFoundPage';
 import { Breadcrumbs } from './components/Breadcrumbs';
+import { BrandLogo } from './components/BrandLogo';
 import { Footer } from './components/Footer';
 import { ChoiceModal } from './components/ChoiceModal';
 import { AboutAppModal } from './components/AboutAppModal';
@@ -108,6 +111,26 @@ export default function App() {
         return (
           <>
             <Breadcrumbs items={ROUTE_SEO['/download'].breadcrumbs} onNavigate={navigateTo} />
+            {/* First: Naxal Blouse Logo */}
+            <div className="pt-4 pb-2 px-4 flex flex-col items-center text-center">
+              <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl p-1 apple-glass border border-amber-400/40 shadow-2xl overflow-hidden bg-black flex items-center justify-center">
+                <BrandLogo
+                  alt="NAXALBLOUSE Official Android App Logo"
+                  size="lg"
+                  priority
+                  className="w-full h-full object-cover rounded-xl"
+                />
+              </div>
+              <p className="mt-3 text-xs font-mono uppercase tracking-[0.2em] text-amber-300">
+                NAXALBLOUSE • Official Android App
+              </p>
+            </div>
+            {/* Second: Learn About Naxal Blouse */}
+            <LearnAboutSection
+              onOpenAboutModal={() => setIsAboutModalOpen(true)}
+              onNavigate={navigateTo}
+            />
+            {/* Third: Download Naxal Blouse APK + Official App Information */}
             <DownloadSection
               activeApk={activeApk}
               onCardClick={() => setIsChoiceModalOpen(true)}
@@ -115,6 +138,9 @@ export default function App() {
               onNavigate={navigateTo}
               showMainHeadingAsH1
             />
+            {/* Fourth: Learn How to Download by Video */}
+            <VideoTutorialSection />
+            {/* Fifth: Step-by-Step Download Guide */}
             <InstallationGuide />
           </>
         );
@@ -130,6 +156,7 @@ export default function App() {
               onDirectDownload={handleDownloadToastOnly}
               onNavigate={navigateTo}
             />
+            <VideoTutorialSection />
           </>
         );
 
@@ -154,6 +181,7 @@ export default function App() {
         return (
           <>
             <Breadcrumbs items={ROUTE_SEO['/install-guide'].breadcrumbs} onNavigate={navigateTo} />
+            <VideoTutorialSection />
             <InstallationGuide showMainHeadingAsH1 />
             <DownloadSection
               activeApk={activeApk}
@@ -194,16 +222,27 @@ export default function App() {
       default:
         return (
           <>
+            {/* 1. First: Naxal Blouse Logo */}
             <Hero onScrollToDownload={handleScrollToDownload} onNavigate={navigateTo} />
+            {/* 2. Second: Learn About Naxal Blouse */}
+            <LearnAboutSection
+              onOpenAboutModal={() => setIsAboutModalOpen(true)}
+              onNavigate={navigateTo}
+            />
+            {/* 3. Third: Download Naxal Blouse APK + Official App Information */}
             <DownloadSection
               activeApk={activeApk}
               onCardClick={() => setIsChoiceModalOpen(true)}
               onDirectDownload={handleDownloadToastOnly}
               onNavigate={navigateTo}
             />
+            {/* 4. Fourth: Learn How to Download by Video */}
+            <VideoTutorialSection />
+            {/* 5. Fifth: Step-by-Step Download Guide */}
+            <InstallationGuide />
+            {/* Supporting Brand, Categories, FAQ & Location Sections */}
             <AboutSection onNavigate={navigateTo} />
             <FeaturesSection />
-            <InstallationGuide />
             <FaqSection onNavigate={navigateTo} />
             <ContactSection onNavigate={navigateTo} />
           </>
@@ -248,7 +287,7 @@ export default function App() {
         />
       </div>
 
-      {/* Choice Modal: "What will you choose?" -> 1. Learn about app 2. Download app */}
+      {/* Choice Modal */}
       <ChoiceModal
         isOpen={isChoiceModalOpen}
         onClose={() => setIsChoiceModalOpen(false)}

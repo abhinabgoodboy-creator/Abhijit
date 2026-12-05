@@ -4,17 +4,20 @@ const DB_NAME = 'NaxalApkDatabase';
 const STORE_NAME = 'apkFiles';
 const DB_VERSION = 1;
 
-export const OFFICIAL_MEDIAFIRE_URL = 'https://www.mediafire.com/file/4fmyzd9rgpjt8pw/NAXAL_BLOUSE_1.00_BETA_.apk/file';
+export const OFFICIAL_MEDIAFIRE_URL =
+  'https://www.mediafire.com/file/6ytlpdejzv0ss1q/NAXALBLOUSE-LATEST-7.apk/file';
 
 export const DEFAULT_APK: ApkPackage = {
-  id: 'default-naxal-v1',
-  name: 'NAXAL BLOUSE BETA',
-  filename: 'NAXAL_BLOUSE_1.00_BETA_.apk',
-  version: 'v1.00 Beta',
-  description: 'Official NAXALBLOUSE Android APK for browsing blouse designs, sarees, kurtis, kurtas, shirts, and jeans with WhatsApp ordering in Naxalbari, West Bengal.',
-  releaseNotes: 'Official MediaFire Beta Release: Clothing design browsing across blouses, sarees, kurtis, kurtas, shirts, and jeans, detailed product views, WhatsApp-based ordering, customer order details, and delivery information for Naxalbari (PIN 734429).',
-  fileSize: '18.4 MB',
-  uploadDate: 'Official Release',
+  id: 'naxalblouse-latest-7',
+  name: 'NAXALBLOUSE',
+  filename: 'NAXALBLOUSE-LATEST-7.apk',
+  version: 'BUILD-DEBUG-RR4',
+  description:
+    'Official NAXALBLOUSE Android application for browsing blouse designs, sarees, kurtis, kurtas, shirts, and jeans with WhatsApp ordering in Naxalbari, West Bengal.',
+  releaseNotes:
+    'Official NAXALBLOUSE Android release (Build Code: BUILD-DEBUG-RR4) featuring clothing design browsing across blouses, sarees, kurtis, kurtas, shirts, and jeans, product details, WhatsApp-based ordering, and Naxalbari (PIN 734429) delivery information.',
+  fileSize: 'Official APK',
+  uploadDate: 'Latest Official Release',
   downloadUrl: OFFICIAL_MEDIAFIRE_URL,
   isCustomUpload: false,
 };
@@ -50,8 +53,8 @@ export async function getActiveApk(): Promise<ApkPackage> {
           resolve({
             id: item.id,
             name: item.name || DEFAULT_APK.name,
-            filename: item.filename || 'naxal_debug_v1.apk',
-            version: item.version || 'Debug v1',
+            filename: item.filename || DEFAULT_APK.filename,
+            version: item.version || DEFAULT_APK.version,
             description: item.description || DEFAULT_APK.description,
             releaseNotes: item.releaseNotes || 'Uploaded custom APK release.',
             fileSize: item.fileSize || 'Custom Size',
@@ -93,11 +96,11 @@ export async function saveCustomApk(data: {
 
   const item = {
     id: 'active_custom_apk',
-    name: data.name.trim() || 'NAXAL BLOUSE BETA',
+    name: data.name.trim() || 'NAXALBLOUSE',
     filename: cleanFilename,
-    version: data.version.trim() || 'Custom v1',
-    description: data.description.trim() || 'Custom uploaded APK for NAXAL BLOUSE.',
-    releaseNotes: data.releaseNotes || 'Uploaded via NAXAL web management console.',
+    version: data.version.trim() || 'BUILD-DEBUG-RR4',
+    description: data.description.trim() || 'Custom uploaded APK for NAXALBLOUSE.',
+    releaseNotes: data.releaseNotes || 'Uploaded via NAXALBLOUSE web management console.',
     fileSize: formatBytes(data.file.size),
     uploadDate: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
     blob: data.file,
@@ -136,10 +139,8 @@ export async function deleteCustomApk(): Promise<void> {
  */
 export function triggerApkDownload(apk: ApkPackage) {
   if (apk.downloadUrl.startsWith('http://') || apk.downloadUrl.startsWith('https://')) {
-    // Open MediaFire / external download page directly in a new tab
     const win = window.open(apk.downloadUrl, '_blank', 'noopener,noreferrer');
     if (!win) {
-      // Fallback if popup blocker intercepted
       window.location.href = apk.downloadUrl;
     }
     return;
