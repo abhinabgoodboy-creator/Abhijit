@@ -23,6 +23,7 @@ interface DownloadSectionProps {
   onDirectDownload: () => void;
   onNavigate?: (path: RoutePath) => void;
   showMainHeadingAsH1?: boolean;
+  isLocked?: boolean;
 }
 
 export const DownloadSection: React.FC<DownloadSectionProps> = ({
@@ -31,11 +32,13 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({
   onDirectDownload,
   onNavigate,
   showMainHeadingAsH1 = false,
+  isLocked = false,
 }) => {
   const [downloadStarted, setDownloadStarted] = useState(false);
 
   const handleDownload = (e: React.MouseEvent) => {
     e.stopPropagation();
+    if (isLocked) return;
     setDownloadStarted(true);
     triggerApkDownload(activeApk);
     onDirectDownload();
@@ -71,19 +74,26 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({
         {/* PRIMARY HORIZONTAL APK DOWNLOAD CARD */}
         <motion.div
           id="naxal-blouse-apk-card"
-          whileHover={{ scale: 1.015, y: -2 }}
-          whileTap={{ scale: 0.99 }}
-          onClick={onCardClick}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              onCardClick();
-            }
-          }}
+          whileHover={isLocked ? undefined : { scale: 1.015, y: -2 }}
+          whileTap={isLocked ? undefined : { scale: 0.99 }}
+          onClick={isLocked ? undefined : onCardClick}
+          role={isLocked ? undefined : 'button'}
+          tabIndex={isLocked ? -1 : 0}
+          aria-disabled={isLocked || undefined}
+          onKeyDown={
+            isLocked
+              ? undefined
+              : (e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onCardClick();
+                  }
+                }
+          }
           aria-label="NAXALBLOUSE APK download card. Click to choose between learning about the app or downloading the APK."
-          className="relative group apple-glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-amber-500/30 hover:border-amber-400/60 transition-all shadow-2xl cursor-pointer overflow-hidden"
+          className={`relative group apple-glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-amber-500/30 transition-all shadow-2xl overflow-hidden ${
+            isLocked ? 'cursor-not-allowed opacity-75' : 'hover:border-amber-400/60 cursor-pointer'
+          }`}
         >
           <div className="absolute -right-20 -top-20 w-60 h-60 bg-amber-500/10 rounded-full blur-3xl group-hover:bg-amber-500/20 transition-all pointer-events-none" />
 
@@ -142,11 +152,26 @@ export const DownloadSection: React.FC<DownloadSectionProps> = ({
               <button
                 id="apk-card-direct-download-btn"
                 type="button"
-                onClick={handleDownload}
-                className="w-full sm:w-auto px-5 py-3 rounded-xl gold-button text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-lg hover:shadow-amber-500/20 transition-all cursor-pointer whitespace-nowrap"
-                title={`Download ${activeApk.filename} from official MediaFire link`}
+                disabled={isLocked}
+                aria-disabled={isLocked}
+                onClick={isLocked ? undefined : handleDownload}
+                className={`w-full sm:w-auto px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-lg transition-all whitespace-nowrap ${
+                  isLocked
+                    ? 'bg-zinc-800 text-zinc-400 border border-zinc-700 cursor-not-allowed'
+                    : 'gold-button hover:shadow-amber-500/20 cursor-pointer'
+                }`}
+                title={
+                  isLocked
+                    ? 'APK download opens on 16 December 2026'
+                    : `Download ${activeApk.filename} from official MediaFire link`
+                }
               >
-                {downloadStarted ? (
+                {isLocked ? (
+                  <>
+                    <Download className="w-4 h-4 text-zinc-500" aria-hidden="true" />
+                    <span>Opens 16 Dec 2026</span>
+                  </>
+                ) : downloadStarted ? (
                   <>
                     <Check className="w-4 h-4 text-emerald-950 stroke-[3]" aria-hidden="true" />
                     <span>Opening MediaFire...</span>

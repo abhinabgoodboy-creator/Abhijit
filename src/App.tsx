@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { LearnAboutSection } from './components/LearnAboutSection';
@@ -21,13 +21,19 @@ import { Footer } from './components/Footer';
 import { ChoiceModal } from './components/ChoiceModal';
 import { AboutAppModal } from './components/AboutAppModal';
 import { UploadApkModal } from './components/UploadApkModal';
+import { OpeningSoonModal } from './components/OpeningSoonModal';
 import { ApkPackage, RoutePath } from './types';
 import { DEFAULT_APK, getActiveApk, triggerApkDownload } from './utils/apkStorage';
 import { ROUTE_SEO, applyPageSeo, normalizePathname } from './utils/seo';
+import { useLaunchCountdown } from './utils/launchLock';
 import { Download, CheckCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 export default function App() {
+  const countdown = useLaunchCountdown();
+  const isLocked = countdown.isLocked;
+  const wasLockedRef = useRef(isLocked);
+
   const [activeApk, setActiveApk] = useState<ApkPackage>(DEFAULT_APK);
   const [currentRoute, setCurrentRoute] = useState<RoutePath>(() =>
     normalizePathname(typeof window !== 'undefined' ? window.location.pathname : '/')
@@ -48,6 +54,31 @@ export default function App() {
   }, [currentRoute]);
 
   useEffect(() => {
+    if (typeof document === 'undefined') return;
+
+    if (isLocked) {
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      setIsChoiceModalOpen(false);
+      setIsAboutModalOpen(false);
+      setIsUploadModalOpen(false);
+    } else {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      if (wasLockedRef.current) {
+        setToastMessage('NAXALBLOUSE is now officially open! APK download is unlocked.');
+        window.setTimeout(() => setToastMessage(null), 5000);
+      }
+    }
+    wasLockedRef.current = isLocked;
+
+    return () => {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+    };
+  }, [isLocked]);
+
+  useEffect(() => {
     const handlePopState = () => {
       setCurrentRoute(normalizePathname(window.location.pathname));
     };
@@ -55,13 +86,17 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const navigateTo = useCallback((path: RoutePath) => {
-    if (typeof window !== 'undefined' && window.location.pathname !== path) {
-      window.history.pushState({}, '', path);
-    }
-    setCurrentRoute(path);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  const navigateTo = useCallback(
+    (path: RoutePath) => {
+      if (isLocked) return;
+      if (typeof window !== 'undefined' && window.location.pathname !== path) {
+        window.history.pushState({}, '', path);
+      }
+      setCurrentRoute(path);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [isLocked]
+  );
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -69,6 +104,7 @@ export default function App() {
   };
 
   const handleDownload = () => {
+    if (isLocked) return;
     triggerApkDownload(activeApk);
     if (activeApk.downloadUrl.includes('mediafire')) {
       showToast(`Redirecting to official MediaFire page for ${activeApk.filename}`);
@@ -78,6 +114,7 @@ export default function App() {
   };
 
   const handleDownloadToastOnly = () => {
+    if (isLocked) return;
     if (activeApk.downloadUrl.includes('mediafire')) {
       showToast(`Redirecting to official MediaFire page for ${activeApk.filename}`);
     } else {
@@ -86,6 +123,7 @@ export default function App() {
   };
 
   const handleScrollToDownload = () => {
+    if (isLocked) return;
     if (currentRoute !== '/' && currentRoute !== '/download') {
       navigateTo('/download');
       return;
@@ -97,10 +135,12 @@ export default function App() {
   };
 
   const handleScrollToTop = () => {
+    if (isLocked) return;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleApkUpdated = (newApk: ApkPackage) => {
+    if (isLocked) return;
     setActiveApk(newApk);
     showToast(`${newApk.filename} is now active for downloads!`);
   };
@@ -127,21 +167,26 @@ export default function App() {
             </div>
             {/* Second: Learn About Naxal Blouse */}
             <LearnAboutSection
-              onOpenAboutModal={() => setIsAboutModalOpen(true)}
+              onOpenAboutModal={() => {
+                if (!isLocked) setIsAboutModalOpen(true);
+              }}
               onNavigate={navigateTo}
             />
             {/* Third: Download Naxal Blouse APK + Official App Information */}
             <DownloadSection
               activeApk={activeApk}
-              onCardClick={() => setIsChoiceModalOpen(true)}
+              onCardClick={() => {
+                if (!isLocked) setIsChoiceModalOpen(true);
+              }}
               onDirectDownload={handleDownloadToastOnly}
               onNavigate={navigateTo}
               showMainHeadingAsH1
+              isLocked={isLocked}
             />
             {/* Fourth: Learn How to Download by Video */}
             <VideoTutorialSection />
             {/* Fifth: Step-by-Step Download Guide */}
-            <InstallationGuide />
+            <InstallationGuide isLocked={isLocked} />
           </>
         );
 
@@ -152,9 +197,12 @@ export default function App() {
             <AboutSection onNavigate={navigateTo} showMainHeadingAsH1 />
             <DownloadSection
               activeApk={activeApk}
-              onCardClick={() => setIsChoiceModalOpen(true)}
+              onCardClick={() => {
+                if (!isLocked) setIsChoiceModalOpen(true);
+              }}
               onDirectDownload={handleDownloadToastOnly}
               onNavigate={navigateTo}
+              isLocked={isLocked}
             />
             <VideoTutorialSection />
           </>
@@ -182,12 +230,15 @@ export default function App() {
           <>
             <Breadcrumbs items={ROUTE_SEO['/install-guide'].breadcrumbs} onNavigate={navigateTo} />
             <VideoTutorialSection />
-            <InstallationGuide showMainHeadingAsH1 />
+            <InstallationGuide showMainHeadingAsH1 isLocked={isLocked} />
             <DownloadSection
               activeApk={activeApk}
-              onCardClick={() => setIsChoiceModalOpen(true)}
+              onCardClick={() => {
+                if (!isLocked) setIsChoiceModalOpen(true);
+              }}
               onDirectDownload={handleDownloadToastOnly}
               onNavigate={navigateTo}
+              isLocked={isLocked}
             />
           </>
         );
@@ -226,20 +277,25 @@ export default function App() {
             <Hero onScrollToDownload={handleScrollToDownload} onNavigate={navigateTo} />
             {/* 2. Second: Learn About Naxal Blouse */}
             <LearnAboutSection
-              onOpenAboutModal={() => setIsAboutModalOpen(true)}
+              onOpenAboutModal={() => {
+                if (!isLocked) setIsAboutModalOpen(true);
+              }}
               onNavigate={navigateTo}
             />
             {/* 3. Third: Download Naxal Blouse APK + Official App Information */}
             <DownloadSection
               activeApk={activeApk}
-              onCardClick={() => setIsChoiceModalOpen(true)}
+              onCardClick={() => {
+                if (!isLocked) setIsChoiceModalOpen(true);
+              }}
               onDirectDownload={handleDownloadToastOnly}
               onNavigate={navigateTo}
+              isLocked={isLocked}
             />
             {/* 4. Fourth: Learn How to Download by Video */}
             <VideoTutorialSection />
             {/* 5. Fifth: Step-by-Step Download Guide */}
-            <InstallationGuide />
+            <InstallationGuide isLocked={isLocked} />
             {/* Supporting Brand, Categories, FAQ & Location Sections */}
             <AboutSection onNavigate={navigateTo} />
             <FeaturesSection />
@@ -252,69 +308,93 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#070709] text-zinc-100 selection:bg-amber-400 selection:text-black silk-weave-pattern relative overflow-x-hidden flex flex-col justify-between">
-      {/* Skip to Main Content Accessibility Link */}
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-amber-400 focus:text-black focus:font-semibold"
+      {/* Full-Screen Non-Dismissible Opening Soon Countdown Lock */}
+      <AnimatePresence>
+        {isLocked && <OpeningSoonModal countdown={countdown} />}
+      </AnimatePresence>
+
+      {/* Background App Shell (inert & non-interactive while locked) */}
+      <div
+        inert={isLocked || undefined}
+        aria-hidden={isLocked || undefined}
+        className="flex flex-col justify-between flex-1"
       >
-        Skip to main content
-      </a>
+        {/* Skip to Main Content Accessibility Link */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-amber-400 focus:text-black focus:font-semibold"
+        >
+          Skip to main content
+        </a>
 
-      {/* Background Silk Wave Ambient Sheen */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-gradient-to-b from-amber-500/10 via-amber-700/5 to-transparent rounded-full blur-[120px] opacity-70" />
-        <div className="absolute bottom-1/4 right-0 w-[400px] h-[400px] bg-amber-600/5 rounded-full blur-[100px] opacity-50" />
+        {/* Background Silk Wave Ambient Sheen */}
+        <div className="fixed inset-0 pointer-events-none z-0">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-gradient-to-b from-amber-500/10 via-amber-700/5 to-transparent rounded-full blur-[120px] opacity-70" />
+          <div className="absolute bottom-1/4 right-0 w-[400px] h-[400px] bg-amber-600/5 rounded-full blur-[100px] opacity-50" />
+        </div>
+
+        <div className="relative z-10 flex flex-col flex-1">
+          <Header
+            onOpenUpload={() => {
+              if (!isLocked) setIsUploadModalOpen(true);
+            }}
+            activeApk={activeApk}
+            onOpenAbout={() => {
+              if (!isLocked) setIsAboutModalOpen(true);
+            }}
+            currentRoute={currentRoute}
+            onNavigate={navigateTo}
+          />
+
+          <main id="main-content" className="flex-1">
+            {renderMainContent()}
+          </main>
+
+          <Footer
+            activeApk={activeApk}
+            onScrollToTop={handleScrollToTop}
+            onOpenUpload={() => {
+              if (!isLocked) setIsUploadModalOpen(true);
+            }}
+            onNavigate={navigateTo}
+          />
+        </div>
       </div>
 
-      <div className="relative z-10 flex flex-col flex-1">
-        <Header
-          onOpenUpload={() => setIsUploadModalOpen(true)}
+      {/* Choice Modal (only mountable once unlocked) */}
+      {!isLocked && (
+        <ChoiceModal
+          isOpen={isChoiceModalOpen}
+          onClose={() => setIsChoiceModalOpen(false)}
+          onLearnAboutApp={() => setIsAboutModalOpen(true)}
+          onDownloadApp={handleDownload}
           activeApk={activeApk}
-          onOpenAbout={() => setIsAboutModalOpen(true)}
-          currentRoute={currentRoute}
-          onNavigate={navigateTo}
         />
+      )}
 
-        <main id="main-content" className="flex-1">
-          {renderMainContent()}
-        </main>
-
-        <Footer
+      {/* About App Detailed Modal (only mountable once unlocked) */}
+      {!isLocked && (
+        <AboutAppModal
+          isOpen={isAboutModalOpen}
+          onClose={() => setIsAboutModalOpen(false)}
+          onDownload={handleDownload}
           activeApk={activeApk}
-          onScrollToTop={handleScrollToTop}
-          onOpenUpload={() => setIsUploadModalOpen(true)}
-          onNavigate={navigateTo}
         />
-      </div>
+      )}
 
-      {/* Choice Modal */}
-      <ChoiceModal
-        isOpen={isChoiceModalOpen}
-        onClose={() => setIsChoiceModalOpen(false)}
-        onLearnAboutApp={() => setIsAboutModalOpen(true)}
-        onDownloadApp={handleDownload}
-        activeApk={activeApk}
-      />
-
-      {/* About App Detailed Modal */}
-      <AboutAppModal
-        isOpen={isAboutModalOpen}
-        onClose={() => setIsAboutModalOpen(false)}
-        onDownload={handleDownload}
-        activeApk={activeApk}
-      />
-
-      {/* Upload APK Modal */}
-      <UploadApkModal
-        isOpen={isUploadModalOpen}
-        onClose={() => setIsUploadModalOpen(false)}
-        activeApk={activeApk}
-        onApkUpdated={handleApkUpdated}
-      />
+      {/* Upload APK Modal (only mountable once unlocked) */}
+      {!isLocked && (
+        <UploadApkModal
+          isOpen={isUploadModalOpen}
+          onClose={() => setIsUploadModalOpen(false)}
+          activeApk={activeApk}
+          onApkUpdated={handleApkUpdated}
+        />
+      )}
 
       {/* Quick Download Toast Notification */}
       <AnimatePresence>
-        {toastMessage && (
+        {!isLocked && toastMessage && (
           <motion.div
             initial={{ opacity: 0, y: 30, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}

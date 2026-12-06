@@ -1,4 +1,5 @@
 import { ApkPackage } from '../types';
+import { isSiteLocked } from './launchLock';
 
 const DB_NAME = 'NaxalApkDatabase';
 const STORE_NAME = 'apkFiles';
@@ -138,6 +139,9 @@ export async function deleteCustomApk(): Promise<void> {
  * Compatible with Chrome on Android and desktop browsers.
  */
 export function triggerApkDownload(apk: ApkPackage) {
+  if (isSiteLocked()) {
+    return;
+  }
   if (apk.downloadUrl.startsWith('http://') || apk.downloadUrl.startsWith('https://')) {
     const win = window.open(apk.downloadUrl, '_blank', 'noopener,noreferrer');
     if (!win) {

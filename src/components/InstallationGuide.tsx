@@ -15,16 +15,19 @@ import { OFFICIAL_MEDIAFIRE_URL } from '../utils/apkStorage';
 
 interface InstallationGuideProps {
   showMainHeadingAsH1?: boolean;
+  isLocked?: boolean;
 }
 
 export const InstallationGuide: React.FC<InstallationGuideProps> = ({
   showMainHeadingAsH1 = false,
+  isLocked = false,
 }) => {
   const [activeLang, setActiveLang] = useState<Language>('en');
   const [copiedLink, setCopiedLink] = useState(false);
   const HeadingTag = showMainHeadingAsH1 ? 'h1' : 'h2';
 
   const handleCopyLink = () => {
+    if (isLocked) return;
     navigator.clipboard.writeText(OFFICIAL_MEDIAFIRE_URL);
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 2500);
@@ -201,9 +204,15 @@ export const InstallationGuide: React.FC<InstallationGuideProps> = ({
             <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
               <button
                 type="button"
-                onClick={handleCopyLink}
-                className="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
-                title="Copy MediaFire Link"
+                disabled={isLocked}
+                aria-disabled={isLocked}
+                onClick={isLocked ? undefined : handleCopyLink}
+                className={`px-3 py-2 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-colors ${
+                  isLocked
+                    ? 'bg-zinc-900 text-zinc-500 border border-zinc-800 cursor-not-allowed'
+                    : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-200 cursor-pointer'
+                }`}
+                title={isLocked ? 'Available on 16 December 2026' : 'Copy MediaFire Link'}
               >
                 {copiedLink ? (
                   <>
@@ -218,15 +227,26 @@ export const InstallationGuide: React.FC<InstallationGuideProps> = ({
                 )}
               </button>
 
-              <a
-                href={OFFICIAL_MEDIAFIRE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md transition-all cursor-pointer whitespace-nowrap"
-              >
-                <span>{current.openButton}</span>
-                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
+              {isLocked ? (
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  className="px-4 py-2 rounded-xl bg-zinc-800 text-zinc-400 border border-zinc-700 text-xs font-semibold flex items-center gap-1.5 cursor-not-allowed whitespace-nowrap"
+                >
+                  <span>Opens 16 Dec 2026</span>
+                </button>
+              ) : (
+                <a
+                  href={OFFICIAL_MEDIAFIRE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md transition-all cursor-pointer whitespace-nowrap"
+                >
+                  <span>{current.openButton}</span>
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              )}
             </div>
           </div>
 
